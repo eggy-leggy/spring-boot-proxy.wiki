@@ -44,7 +44,7 @@ systemctl enable iptables
 ```
 iptables -L -n
 ```
-是否包含一下内容
+是否包含以下内容
 ```
 Chain INPUT (policy ACCEPT)
 target     prot opt source               destination         
