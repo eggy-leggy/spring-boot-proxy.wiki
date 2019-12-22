@@ -12,7 +12,8 @@ systemctl disable firewalld
 yum install iptables-services -y
 ```
 
-### 3. 修改iptables配置文件【/etc/sysconfig/iptables】
+## 开始配置
+### 1. 修改iptables配置文件【/etc/sysconfig/iptables】
 ```
 # sample configuration for iptables service
 # you can edit this manually or use system-config-firewall
@@ -33,8 +34,21 @@ yum install iptables-services -y
 COMMIT
 ```
 
-### 4. 开启iptables 并设置开机启动
+### 2. 开启iptables 并设置开机启动
 ```
 systemctl start iptables
 systemctl enable iptables
+```
+
+## 检查启动状态
+```
+iptables -L -n
+```
+是否包含一下内容
+```
+Chain INPUT (policy ACCEPT)
+target     prot opt source               destination         
+ACCEPT     tcp  --  0.0.0.0/0            0.0.0.0/0            tcp dpt:7080
+ACCEPT     tcp  --  0.0.0.0/0            0.0.0.0/0            tcp dpt:443
+ACCEPT     tcp  --  0.0.0.0/0            0.0.0.0/0            tcp dpt:80
 ```
